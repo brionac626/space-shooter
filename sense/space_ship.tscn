@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://djioxtjlsbkel"]
+
+[ext_resource type="Texture2D" uid="uid://ca5n2xcbo5qw0" path="res://asset/spaceship/spaceship.png" id="1_3l4gn"]
+[ext_resource type="Script" path="res://script/space_ship.gd" id="1_qrg28"]
+
+[node name="SpaceShip" type="CharacterBody2D"]
+script = ExtResource("1_qrg28")
+speed = 300
+
+[node name="SpaceshipImage" type="Sprite2D" parent="."]
+texture = ExtResource("1_3l4gn")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+build_mode = 1
+polygon = PackedVector2Array(7, -247, 109, -105, 85, -217, 169, -229, 157, -33, 181, 11, 187, -93, 241, -93, 239, 91, 249, 199, 125, 127, 121, 177, 67, 181, 17, 265, -73, 191, -147, 131, -223, 199, -253, 201, -237, 77, -253, -97, -175, -87, -187, 15, -161, -35, -171, -235, -97, -219, -95, -113, -33, -243)

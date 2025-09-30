@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://bllr3akposnsu"]
+
+[ext_resource type="Texture2D" uid="uid://1geo0nt628yh" path="res://asset/meteors/meteor1.png" id="1_pxj40"]
+
+[sub_resource type="GDScript" id="GDScript_6xhbw"]
+script/source = "extends Area2D
+
+
+func _on_body_entered(body: Node2D) -> void:
+	print(body)
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_je11j"]
+radius = 235.0
+
+[node name="meteor" type="Area2D"]
+script = SubResource("GDScript_6xhbw")
+
+[node name="meteorImage" type="Sprite2D" parent="."]
+texture = ExtResource("1_pxj40")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_je11j")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

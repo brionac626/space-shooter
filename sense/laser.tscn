@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://mq4wyhrqa15l"]
+
+[ext_resource type="Texture2D" uid="uid://u6nuetjmnhm3" path="res://asset/laser/laser.png" id="1_3q7op"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ah1tj"]
+radius = 27.0
+height = 524.0
+
+[node name="laser" type="Area2D"]
+
+[node name="laserImage" type="Sprite2D" parent="."]
+texture = ExtResource("1_3q7op")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_ah1tj")

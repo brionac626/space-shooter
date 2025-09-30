@@ -1,0 +1,56 @@
+[gd_scene load_steps=6 format=3 uid="uid://ct6bmfgjo85m7"]
+
+[ext_resource type="Texture2D" uid="uid://drtg0sbgydmtw" path="res://asset/background/fictional-planet-with-colourful-night-sky-stars-nebula.jpg" id="1_yy1kh"]
+[ext_resource type="PackedScene" uid="uid://djioxtjlsbkel" path="res://sense/space_ship.tscn" id="2_4s4mw"]
+[ext_resource type="PackedScene" uid="uid://bllr3akposnsu" path="res://sense/meteor.tscn" id="3_hcajp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_432p4"]
+size = Vector2(50, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2x4nk"]
+size = Vector2(1300, 50)
+
+[node name="Level" type="Node2D"]
+metadata/_edit_vertical_guides_ = [1281.0]
+metadata/_edit_horizontal_guides_ = [717.0]
+
+[node name="BG" type="Sprite2D" parent="."]
+texture = ExtResource("1_yy1kh")
+
+[node name="SpaceShip" parent="." instance=ExtResource("2_4s4mw")]
+position = Vector2(589, 502)
+scale = Vector2(0.1, 0.1)
+
+[node name="meteor" parent="." instance=ExtResource("3_hcajp")]
+position = Vector2(431, 295)
+scale = Vector2(0.2, 0.2)
+
+[node name="border" type="Node2D" parent="."]
+
+[node name="rightEdge" type="StaticBody2D" parent="border"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="border/rightEdge"]
+position = Vector2(1280, 362)
+shape = SubResource("RectangleShape2D_432p4")
+
+[node name="leftEdge" type="StaticBody2D" parent="border"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="border/leftEdge"]
+position = Vector2(0, 362)
+shape = SubResource("RectangleShape2D_432p4")
+
+[node name="upperEdge" type="StaticBody2D" parent="border"]
+position = Vector2(69, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="border/upperEdge"]
+position = Vector2(580, 0)
+shape = SubResource("RectangleShape2D_2x4nk")
+
+[node name="bottomEdge" type="StaticBody2D" parent="border"]
+position = Vector2(69, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="border/bottomEdge"]
+position = Vector2(580, 720)
+shape = SubResource("RectangleShape2D_2x4nk")
+
+[node name="Timer" type="Timer" parent="."]
